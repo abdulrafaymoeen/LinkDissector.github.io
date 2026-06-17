@@ -1,0 +1,6 @@
+node_modules/
+.uc_profile/
+*.log
+test_*.py
+test_*.mjs
+pick_urls.py

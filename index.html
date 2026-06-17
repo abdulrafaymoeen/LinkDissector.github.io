@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Dissector — Extract Omni Calculator References</title>
+    <meta name="description" content="Free tool to scan URLs and extract omnicalculator.com references. No data stored.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🔬 Link Dissector</h1>
+            <p>Scan any URL. Extract what matters.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search Config -->
+        <section class="card">
+            <h2><span class="badge">1</span> What are you looking for?</h2>
+            <input type="text" id="search-term" value="omnicalculator.com, Omni Calculator" class="input-lg">
+            <p class="hint">Separate multiple terms with commas. Default catches both URLs and text references.</p>
+        </section>
+
+        <!-- Input -->
+        <section class="card">
+            <h2><span class="badge">2</span> Provide URLs</h2>
+            <div class="tabs">
+                <button class="tab active" data-tab="paste">📋 Paste URLs</button>
+                <button class="tab" data-tab="csv">📄 Upload CSV</button>
+            </div>
+            <div id="paste" class="tab-content active">
+                <textarea id="urls" rows="5" placeholder="https://example.com/paper1.pdf&#10;https://example.com/article2"></textarea>
+            </div>
+            <div id="csv" class="tab-content">
+                <p class="hint">From Google Sheets: File → Download → CSV. URLs should be in one column.</p>
+                <input type="file" id="csv-input" accept=".csv" class="input-file">
+                <div class="col-select hidden" id="col-select-wrap">
+                    <label>URL Column:</label>
+                    <select id="col-select"></select>
+                    <label><input type="checkbox" id="has-header" checked> First row is header</label>
+                </div>
+            </div>
+            <button id="process-btn" class="btn primary">🔬 Process URLs</button>
+        </section>
+
+        <!-- Progress -->
+        <section class="card hidden" id="progress-section">
+            <h2><span class="badge">3</span> Processing</h2>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <p id="progress-text" class="progress-text">Waiting…</p>
+            <div class="stats">
+                <div class="stat"><span id="stat-total">0</span><label>Total</label></div>
+                <div class="stat green"><span id="stat-found">0</span><label>Found</label></div>
+                <div class="stat orange"><span id="stat-error">0</span><label>Errors</label></div>
+                <div class="stat blue"><span id="stat-notfound">0</span><label>Not Found</label></div>
+            </div>
+            <div class="controls">
+                <button id="pause-btn" class="btn secondary hidden">⏸ Pause</button>
+                <button id="resume-btn" class="btn secondary hidden">▶ Resume</button>
+                <button id="stop-btn" class="btn danger hidden">⏹ Stop</button>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="card" id="results-section">
+            <div class="results-header">
+                <h2><span class="badge">4</span> Results (<span id="count">0</span>)</h2>
+                <div>
+                    <button id="export-csv" class="btn small">📥 CSV</button>
+                    <button id="export-xlsx" class="btn small">📥 XLSX</button>
+                    <button id="clear-btn" class="btn small danger">🗑 Clear</button>
+                </div>
+            </div>
+            <input type="text" id="filter" placeholder="🔍 Filter results…" class="input-filter">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Original URL</th><th>Title</th><th>Omni URL(s)</th><th>Calculator Name</th><th>Paywall</th><th>Error</th><th></th></tr></thead>
+                    <tbody id="results-body"></tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="empty">No results yet. Process some URLs above.</p>
+        </section>
+
+        <!-- Preview Panel -->
+        <section class="card hidden" id="preview-section">
+            <div class="preview-header">
+                <h3>📄 Content Preview</h3>
+                <button id="close-preview" class="btn small">✕ Close</button>
+            </div>
+            <div class="preview-url" id="preview-url"></div>
+            <pre class="preview-content" id="preview-content"></pre>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>Link Dissector</strong> — Free & Open Source. No data stored. All processing happens in your browser.</p>
+            <p class="copy">© 2026 Link Dissector. Built with ❤️ and open-source tools.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
