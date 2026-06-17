@@ -11,16 +11,6 @@ let isPaused = false;
 let stopRequested = false;
 let csvData = null;
 
-// ===== Tab Switching =====
-document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById(tab.dataset.tab).classList.add('active');
-    });
-});
-
 // ===== CSV Upload =====
 $('csv-input').addEventListener('change', async (e) => {
     const file = e.target.files[0];
@@ -71,20 +61,20 @@ function parseCSVLine(line) {
 $('process-btn').addEventListener('click', async () => {
     let urls = [];
 
-    // Get URLs from paste or CSV
-    const activeTab = document.querySelector('.tab.active').dataset.tab;
-    if (activeTab === 'paste') {
-        const text = $('urls').value.trim();
+    // Get URLs from textarea AND/OR CSV
+    const text = $('urls').value.trim();
+    if (text) {
         urls = (text.match(/https?:\/\/[^\s"'<>\],;)]+/gi) || []).map(u => u.replace(/[.,;:)\]>]+$/, ''));
-    } else if (csvData) {
+    }
+    if (csvData && urls.length === 0) {
         const colIdx = parseInt($('col-select').value);
         urls = csvData.rows.map(r => (r[colIdx] || '').trim()).filter(u => u && u.startsWith('http'));
     }
 
     if (urls.length === 0) { alert('No valid URLs found.'); return; }
 
-    const searchTerms = $('search-term').value.split(',').map(t => t.trim()).filter(t => t);
-    if (searchTerms.length === 0) { alert('Enter at least one search term.'); return; }
+    const searchVal = $('search-term').value.trim();
+    const searchTerms = searchVal ? searchVal.split(',').map(t => t.trim()).filter(t => t) : ['omnicalculator.com', 'Omni Calculator'];
 
     await processURLs(urls, searchTerms);
 });
@@ -384,7 +374,7 @@ window.__remove = (btn) => {
 // ===== Export =====
 $('export-csv').addEventListener('click', () => {
     if (results.length === 0) return;
-    const csv = ['Original URL,Title,Omni URL(s),Calculator Name(s),Paywall,Error'];
+    const csv = ['Original URL,Title,Matched URL(s),Reference,Paywall,Error'];
     results.forEach(r => {
         csv.push(`"${r.url}","${(r.title || '').replace(/"/g, '""')}","${r.omniUrls.join(' | ')}","${r.calcNames.join(' | ')}","${r.paywall ? r.paywallReason : ''}","${(r.error || '').replace(/"/g, '""')}"`);
     });
@@ -396,8 +386,8 @@ $('export-xlsx').addEventListener('click', () => {
     const data = results.map(r => ({
         'Original URL': r.url,
         'Title': r.title || '',
-        'Omni URL(s)': r.omniUrls.join(' | '),
-        'Calculator Name(s)': r.calcNames.join(' | '),
+        'Matched URL(s)': r.omniUrls.join(' | '),
+        'Reference': r.calcNames.join(' | '),
         'Paywall': r.paywall ? r.paywallReason : '',
         'Error': r.error || '',
     }));

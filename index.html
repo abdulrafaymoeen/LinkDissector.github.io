@@ -3,107 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Link Dissector — Extract Omni Calculator References</title>
-    <meta name="description" content="Free tool to scan URLs and extract omnicalculator.com references. No data stored.">
+    <title>Link Dissector — Extract References from Any URL | Free URL Scanner</title>
+    <meta name="description" content="Free tool to scan URLs (PDFs, web pages) and extract specific references like omnicalculator.com. Upload CSV, paste URLs, get real-time results. No sign-up required.">
+    <meta name="keywords" content="URL scanner, reference extractor, omnicalculator, PDF parser, citation finder, academic tool, link checker">
+    <meta name="author" content="Link Dissector">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://abdulrafaymoeen.github.io/linkdissector/">
+    <meta property="og:title" content="Link Dissector — Extract References from Any URL">
+    <meta property="og:description" content="Free tool to scan URLs (PDFs, web pages) and extract specific references. Upload CSV, paste URLs, get real-time results.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abdulrafaymoeen.github.io/linkdissector/">
+    <meta property="og:image" content="https://abdulrafaymoeen.github.io/linkdissector/favicon.svg">
+    <meta property="og:site_name" content="Link Dissector">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Link Dissector — Extract References from Any URL">
+    <meta name="twitter:description" content="Free tool to scan URLs and extract specific references. No sign-up required.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Link Dissector",
+        "url": "https://abdulrafaymoeen.github.io/linkdissector/",
+        "description": "Free tool to scan URLs (PDFs, web pages) and extract specific references. Upload CSV, paste URLs, get real-time results.",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7142040276100938" crossorigin="anonymous"></script>
 </head>
 <body>
+    <!-- Disclaimer Notice Bar -->
+    <div id="disclaimer-overlay" class="disclaimer-overlay">
+        <div class="disclaimer-box">
+            <h2>⚠️ Important Notice</h2>
+            <p>This tool scans URLs and extracts references automatically. Please be aware:</p>
+            <ul>
+                <li>Results may vary in accuracy — always verify manually</li>
+                <li>Some sites block access via CAPTCHAs, paywalls, or bot protection</li>
+                <li>Blocked content will be flagged but may not be extractable</li>
+                <li>All processing happens in your browser — no data is stored</li>
+            </ul>
+            <p>By clicking <strong>Accept & Continue</strong>, you acknowledge these limitations.</p>
+            <button id="accept-disclaimer" class="btn primary" style="width:100%;margin-top:12px">Accept & Continue</button>
+        </div>
+    </div>
+
+    <!-- Step 1: Search in Header -->
     <header class="header">
-        <div class="container">
-            <h1>🔬 Link Dissector</h1>
-            <p>Scan any URL. Extract what matters.</p>
+        <h1 class="logo">🔬 Link Dissector</h1>
+        <div class="search-zone">
+            <span class="badge">1</span>
+            <input type="text" id="search-term" placeholder="What are you looking for? e.g. omnicalculator.com, Omni Calculator" class="search-input">
         </div>
     </header>
 
-    <main class="container">
-        <!-- Search Config -->
-        <section class="card">
-            <h2><span class="badge">1</span> What are you looking for?</h2>
-            <input type="text" id="search-term" value="omnicalculator.com, Omni Calculator" class="input-lg">
-            <p class="hint">Separate multiple terms with commas. Default catches both URLs and text references.</p>
-        </section>
+    <div class="main-grid">
+        <!-- Left Sidebar Ads (3) -->
+        <aside class="sidebar sidebar-left">
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+        </aside>
 
-        <!-- Input -->
-        <section class="card">
-            <h2><span class="badge">2</span> Provide URLs</h2>
-            <div class="tabs">
-                <button class="tab active" data-tab="paste">📋 Paste URLs</button>
-                <button class="tab" data-tab="csv">📄 Upload CSV</button>
-            </div>
-            <div id="paste" class="tab-content active">
-                <textarea id="urls" rows="5" placeholder="https://example.com/paper1.pdf&#10;https://example.com/article2"></textarea>
-            </div>
-            <div id="csv" class="tab-content">
-                <p class="hint">From Google Sheets: File → Download → CSV. URLs should be in one column.</p>
-                <input type="file" id="csv-input" accept=".csv" class="input-file">
-                <div class="col-select hidden" id="col-select-wrap">
-                    <label>URL Column:</label>
-                    <select id="col-select"></select>
-                    <label><input type="checkbox" id="has-header" checked> First row is header</label>
+        <!-- Main Content -->
+        <div class="main-col">
+            <!-- Step 2: Provide URLs -->
+            <section class="card compact">
+                <h2><span class="badge">2</span> Provide URLs</h2>
+                <div class="input-grid">
+                    <div class="input-pane">
+                        <label class="input-label">Paste URLs</label>
+                        <textarea id="urls" rows="4" placeholder="https://example.com/paper1.pdf&#10;https://example.com/article2"></textarea>
+                    </div>
+                    <div class="input-pane">
+                        <label class="input-label">Or Upload CSV</label>
+                        <div class="upload-area" id="drop-zone">
+                            <input type="file" id="csv-input" accept=".csv" hidden>
+                            <span class="upload-icon">📄</span>
+                            <p>Drag CSV here or <button class="link-btn" id="browse-btn">browse</button></p>
+                        </div>
+                        <div class="col-select hidden" id="col-select-wrap">
+                            <select id="col-select"></select>
+                            <label><input type="checkbox" id="has-header" checked> Header row</label>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <button id="process-btn" class="btn primary">🔬 Process URLs</button>
-        </section>
+            </section>
 
-        <!-- Progress -->
-        <section class="card hidden" id="progress-section">
-            <h2><span class="badge">3</span> Processing</h2>
-            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-            <p id="progress-text" class="progress-text">Waiting…</p>
-            <div class="stats">
-                <div class="stat"><span id="stat-total">0</span><label>Total</label></div>
-                <div class="stat green"><span id="stat-found">0</span><label>Found</label></div>
-                <div class="stat orange"><span id="stat-error">0</span><label>Errors</label></div>
-                <div class="stat blue"><span id="stat-notfound">0</span><label>Not Found</label></div>
-            </div>
-            <div class="controls">
-                <button id="pause-btn" class="btn secondary hidden">⏸ Pause</button>
-                <button id="resume-btn" class="btn secondary hidden">▶ Resume</button>
-                <button id="stop-btn" class="btn danger hidden">⏹ Stop</button>
-            </div>
-        </section>
-
-        <!-- Results -->
-        <section class="card" id="results-section">
-            <div class="results-header">
-                <h2><span class="badge">4</span> Results (<span id="count">0</span>)</h2>
-                <div>
-                    <button id="export-csv" class="btn small">📥 CSV</button>
-                    <button id="export-xlsx" class="btn small">📥 XLSX</button>
-                    <button id="clear-btn" class="btn small danger">🗑 Clear</button>
+            <!-- Progress -->
+            <section class="card compact hidden" id="progress-section">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="progress-row">
+                    <p id="progress-text" class="progress-text">Waiting…</p>
+                    <div class="controls">
+                        <button id="pause-btn" class="btn small secondary hidden">⏸</button>
+                        <button id="resume-btn" class="btn small secondary hidden">▶</button>
+                        <button id="stop-btn" class="btn small danger hidden">⏹</button>
+                    </div>
                 </div>
-            </div>
-            <input type="text" id="filter" placeholder="🔍 Filter results…" class="input-filter">
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>#</th><th>Original URL</th><th>Title</th><th>Omni URL(s)</th><th>Calculator Name</th><th>Paywall</th><th>Error</th><th></th></tr></thead>
-                    <tbody id="results-body"></tbody>
-                </table>
-            </div>
-            <p class="empty-state" id="empty">No results yet. Process some URLs above.</p>
-        </section>
+                <div class="stats">
+                    <div class="stat"><span id="stat-total">0</span><label>Total</label></div>
+                    <div class="stat green"><span id="stat-found">0</span><label>Found</label></div>
+                    <div class="stat orange"><span id="stat-error">0</span><label>Errors</label></div>
+                    <div class="stat blue"><span id="stat-notfound">0</span><label>Not Found</label></div>
+                </div>
+            </section>
 
-        <!-- Preview Panel -->
-        <section class="card hidden" id="preview-section">
-            <div class="preview-header">
-                <h3>📄 Content Preview</h3>
-                <button id="close-preview" class="btn small">✕ Close</button>
-            </div>
-            <div class="preview-url" id="preview-url"></div>
-            <pre class="preview-content" id="preview-content"></pre>
-        </section>
-    </main>
+            <!-- Step 3: Results -->
+            <section class="card compact results-card" id="results-section">
+                <div class="results-header">
+                    <h2><span class="badge">3</span> Results (<span id="count">0</span>)</h2>
+                    <div class="results-actions">
+                        <input type="text" id="filter" placeholder="🔍 Filter…" class="filter-input">
+                        <button id="export-csv" class="btn small secondary">📥 CSV</button>
+                        <button id="export-xlsx" class="btn small secondary">📥 XLSX</button>
+                        <button id="clear-btn" class="btn small danger">🗑</button>
+                        <button id="process-btn" class="btn primary scan-btn">Scan</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>#</th><th>URL</th><th>Title</th><th>Matched URL(s)</th><th>Reference</th><th>Paywall</th><th>Error</th><th></th></tr></thead>
+                        <tbody id="results-body"></tbody>
+                    </table>
+                </div>
+                <p class="empty-state" id="empty">No results yet.</p>
+            </section>
+
+            <!-- Preview Panel -->
+            <section class="card compact hidden" id="preview-section">
+                <div class="preview-header">
+                    <h3>📄 Content Preview</h3>
+                    <button id="close-preview" class="btn small secondary">✕</button>
+                </div>
+                <div class="preview-url" id="preview-url"></div>
+                <pre class="preview-content" id="preview-content"></pre>
+            </section>
+        </div>
+
+        <!-- Right Sidebar Ads (3) -->
+        <aside class="sidebar sidebar-right">
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+            <div class="ad-square"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7142040276100938" data-ad-slot="1445690014" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+        </aside>
+    </div>
 
     <footer class="footer">
-        <div class="container">
-            <p><strong>Link Dissector</strong> — Free & Open Source. No data stored. All processing happens in your browser.</p>
-            <p class="copy">© 2026 Link Dissector. Built with ❤️ and open-source tools.</p>
+        <div class="footer-inner">
+            <p>© 2026 Link Dissector — Free & Open Source. All processing in your browser. No data stored.</p>
+            <p class="footer-links"><a href="https://raw.githubusercontent.com/abdulrafaymoeen/linkdissector/main/AnotherTechniqueScript/GoogleAppsScript.gs" target="_blank">📥 Download Google Sheets Script</a> · <a href="https://github.com/abdulrafaymoeen/linkdissector" target="_blank">GitHub</a></p>
+            <p class="footer-note">⚠️ Results may vary. CAPTCHAs, paywalls, and bot protection may limit extraction. Always verify results. <a href="#" id="show-disclaimer">View full notice</a></p>
         </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Disclaimer gate
+            var overlay = document.getElementById('disclaimer-overlay');
+            var acceptBtn = document.getElementById('accept-disclaimer');
+            var showLink = document.getElementById('show-disclaimer');
+            if (localStorage.getItem('ld-disclaimer-accepted')) {
+                overlay.style.display = 'none';
+            }
+            acceptBtn.addEventListener('click', function() {
+                localStorage.setItem('ld-disclaimer-accepted', '1');
+                overlay.style.display = 'none';
+            });
+            if (showLink) {
+                showLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    overlay.style.display = 'flex';
+                });
+            }
+
+            // AdSense
+            document.querySelectorAll('.adsbygoogle').forEach(function() {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            });
+            // CSV browse
+            document.getElementById('browse-btn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.getElementById('csv-input').click();
+            });
+            document.getElementById('drop-zone').addEventListener('click', function() {
+                document.getElementById('csv-input').click();
+            });
+        });
+    </script>
 </body>
 </html>
