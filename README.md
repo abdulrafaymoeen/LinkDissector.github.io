@@ -12,7 +12,7 @@ Link Dissector reads URLs from a CSV or pasted list, fetches each page via [Jina
 
 ## Live Demo
 
-**[Link Dissector](https://abdulrafaymoeen.github.io/LinkDissector/)**
+**[Link Dissector](https://abdulrafaymoeen.github.io/linkdissector)**
 
 ## Features
 
