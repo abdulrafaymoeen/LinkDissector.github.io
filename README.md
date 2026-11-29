@@ -1,6 +1,6 @@
 # 🔬 Link Dissector
 
-**Free tool to scan URLs (PDFs, web pages) and extract specific references.**
+**Browser tool for scanning URLs (PDFs, web pages) and extracting specific references.**
 
 No data stored. No sign-up required. 100% client-side processing.
 
@@ -99,9 +99,7 @@ Drag & drop the folder to [Netlify](https://netlify.com), or connect the GitHub 
 
 ## License
 
-The [Console Personal Use License](LICENSE) applies to new original material. It allows free personal use and testing. Commercial use of material covered by it requires prior written permission.
-
-The code previously released under MIT remains available under those terms. [Previous MIT notice](https://github.com/abdulrafaymoeen/linkdissector/tree/8caad40d398ea622c95c910266d81a1b25b1353a#license)
+The current release uses the [Console Personal Use License](LICENSE). Personal use and testing are free. Commercial use requires prior written permission.
 
 ## Disclaimer
 
