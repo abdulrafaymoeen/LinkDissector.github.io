@@ -99,7 +99,9 @@ Drag & drop the folder to [Netlify](https://netlify.com), or connect the GitHub 
 
 ## License
 
-MIT — Free to use, modify, and distribute.
+The [Console Personal Use License](LICENSE) applies to new original material. It allows free personal use and testing. Commercial use of material covered by it requires prior written permission.
+
+The code previously released under MIT remains available under those terms. [Previous MIT notice](https://github.com/abdulrafaymoeen/linkdissector/tree/8caad40d398ea622c95c910266d81a1b25b1353a#license)
 
 ## Disclaimer
 
