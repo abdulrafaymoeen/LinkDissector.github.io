@@ -1,8 +1,12 @@
 # 🔬 Link Dissector
 
+**Project date** · June 2026
+
 **Browser tool for scanning URLs (PDFs, web pages) and extracting specific references.**
 
-No data stored. No sign-up required. 100% client-side processing.
+The browser sends submitted URLs to Jina Reader to fetch each page and then matches the returned text locally.
+
+![Link Dissector scan workspace](docs/screenshot.png)
 
 ## What It Does
 
@@ -24,16 +28,13 @@ Link Dissector reads URLs from a CSV or pasted list, fetches each page via [Jina
 - ❌ **Error Tracking** — separate column for fetch errors
 - 📥 **Export** — download results as CSV or XLSX
 - 👁 **Content Preview** — view extracted text for each URL
-- 🛡 **Privacy** — all processing happens in your browser via Jina Reader API
+- 🛡 **Privacy** — matching and exports run in the browser. Page retrieval uses Jina Reader.
 
 ## How to Use
 
-1. Open the site
-2. Enter search terms (default: `omnicalculator.com, Omni Calculator`)
-3. Paste URLs or upload a CSV
-4. Click **Process URLs**
-5. Watch results appear in real-time
-6. Export as CSV or XLSX
+1. Open the demo and accept the first-visit notice.
+2. Enter a domain, URL, or phrase to find. Paste URLs or upload a CSV.
+3. Click **Scan**, review the matches, and export the results as CSV or XLSX.
 
 ## Google Sheets Integration
 
